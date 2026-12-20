@@ -352,8 +352,9 @@ pub fn pyth_price_to_human(price: i64, expo: i32) -> u64 {
 // ============================================================================
 
 /// Minimum Switchboard aggregator account size — used for validation
-/// A crank-based aggregator is typically 1311+ bytes
-pub const SWITCHBOARD_AGGREGATOR_MIN_SIZE: usize = 600;
+/// REVIEW-FIX (P-05): cpi_get_switchboard_price reads data[633] (status), so the
+/// minimum size must be 634 — 600 still allowed a 34-byte out-of-bounds read.
+pub const SWITCHBOARD_AGGREGATOR_MIN_SIZE: usize = 634;
 
 /// Read switchboard aggregator account and extract latest confirmed result.
 /// Returns (result_i128, timestamp_i64).

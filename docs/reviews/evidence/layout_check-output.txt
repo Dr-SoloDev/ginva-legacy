@@ -1,0 +1,46 @@
+== SystemConfig ==
+size_of::<SystemConfig>()      = 384
+SYSTEM_CONFIG_SIZE (constant)  = 300
+struct is 384 bytes, allocation is 300 bytes
+
+OK       admin                                        struct=8    code=8
+OK       collateral_mint                              struct=168  code=168
+OK       loan_mint                                    struct=200  code=200
+MISMATCH deposit_fee_bps                              struct=232  code=282
+MISMATCH is_active                                    struct=234  code=284
+MISMATCH total_borrowed                               struct=240  code=232
+MISMATCH total_collateral                             struct=248  code=243
+MISMATCH total_staked                                 struct=288  code=256
+MISMATCH reentrancy_guard                             struct=371  code=0
+MISMATCH is_paused                                    struct=320  code=0
+  -> reentrancy_guard is at byte 371 but account is 300 bytes (WRITE OOB)
+
+== LoanAccount ==
+size_of::<LoanAccount>()       = 288
+LOAN_ACCOUNT_SIZE (constant)   = 260
+MISMATCH borrower                                     struct=40   code=8
+MISMATCH status                                       struct=72   code=40
+MISMATCH collateral_amount                            struct=80   code=41
+MISMATCH loan_amount                                  struct=88   code=49
+MISMATCH cumulative_interest                          struct=96   code=57
+MISMATCH last_interest_update                         struct=104  code=65
+MISMATCH loan_start_time                              struct=112  code=73
+MISMATCH loan_maturity_time                           struct=120  code=81
+MISMATCH is_liquidated                                struct=128  code=89
+MISMATCH liquidation_processed                        struct=129  code=90
+MISMATCH is_initialized                               struct=208  code=213
+MISMATCH health_factor                                struct=256  code=215
+MISMATCH grace_period_active                          struct=272  code=223
+MISMATCH liquidation_trigger_reason                   struct=273  code=232
+  -> struct reads grace_period_start_time at 264..272 (272 bytes) but account is 260 bytes (READ OOB)
+
+== AgentAccount ==
+size_of::<AgentAccount>()      = 296
+AGENT_ACCOUNT_SIZE (constant)  = 269
+OK       authority                                    struct=40   code=40
+MISMATCH staked_amount                                struct=80   code=73
+MISMATCH last_stake_update                            struct=104  code=81
+MISMATCH is_initialized                               struct=144  code=0
+MISMATCH is_active                                    struct=168  code=0
+  -> code reads agent.staked_amount at 73..81; struct has it at 80
+  -> code reads agent.is_active() from struct; account data at 73 is the low byte of staked_amount

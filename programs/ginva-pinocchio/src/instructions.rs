@@ -245,7 +245,8 @@ fn process_initialize_asset(
     accounts: &mut [AccountInfo],
     data: &[u8],
 ) -> ProgramResult {
-    if data.len() < 24 {
+    // REVIEW-FIX (P-01): reads data[18..26] below, so 26 bytes are required.
+    if data.len() < 26 {
         return Err(GinvaError::InvalidInput.into());
     }
 
@@ -1631,7 +1632,7 @@ const STATUS_SOLD: u8 = 2;
 const STATUS_EXPIRED: u8 = 3;
 
 // Storefront account size + discriminator
-const STOREFRONT_SIZE: usize = 73;
+const STOREFRONT_SIZE: usize = 97; // REVIEW-FIX (P-04): writes reach index 96 (status)
 const STOREFRONT_DISCRIM: &[u8; 8] = b"storefr_";
 // Status: 0=inactive, 1=active, 2=sold, 3=expired
 const SF_INACTIVE: u8 = 0;
@@ -1758,7 +1759,8 @@ fn get_multi_oracle_price(
     // Switchboard only provided if some oracle sources require it
     if let Some(sw_agg) = switchboard_agg {
         let sw_data = sw_agg.try_borrow_data()?;
-        if sw_data.len() >= 529 {
+        // REVIEW-FIX (P-02): status byte is read at 633 -> need 634 bytes, not 529
+        if sw_data.len() >= 634 {
             let sw_result_bytes: [u8; 16] = sw_data[505..521].try_into().unwrap();
             let sw_result = i128::from_le_bytes(sw_result_bytes);
             let sw_ts_bytes: [u8; 8] = sw_data[521..529].try_into().unwrap();
@@ -2017,6 +2019,7 @@ fn process_buy_from_storefront(
 
 
     if !keeper_is_registered(keeper, keeper_pool) {
+        release_reentrancy_guard(&mut *config); // REVIEW-FIX (P-03): guard leaked on error path
         return Err(GinvaError::KeeperNotAuthorized.into());
     }
 
@@ -2150,6 +2153,7 @@ fn process_finalize_liquidation(
 
 
     if !keeper_is_registered(keeper, keeper_pool) {
+        release_reentrancy_guard(&mut *config); // REVIEW-FIX (P-03): guard leaked on error path
         return Err(GinvaError::KeeperNotAuthorized.into());
     }
 
