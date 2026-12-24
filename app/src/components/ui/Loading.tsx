@@ -1,4 +1,5 @@
-import { ReactNode, Suspense as ReactSuspense } from "react";
+import { Suspense as ReactSuspense } from "react";
+import type { ReactNode } from "react";
 import { Spinner, Card } from "react-bootstrap";
 
 interface SuspenseProps {

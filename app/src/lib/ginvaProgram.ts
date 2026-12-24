@@ -4,6 +4,7 @@ import {
   Transaction,
   SYSVAR_RENT_PUBKEY,
 } from "@solana/web3.js";
+import { Buffer } from 'buffer';
 import { AnchorProvider, Program, BN } from "@coral-xyz/anchor";
 import type { WalletContextState } from "@solana/wallet-adapter-react";
 import idl from "../idl/ginva.json";

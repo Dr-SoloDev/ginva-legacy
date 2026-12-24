@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { AnchorProvider, Program } from "@coral-xyz/anchor";
+import ginvaIdl from "../idl/ginva.json";
 import { PROGRAM_ID } from "../utils/constants";
 
 export const useGinvaProgram = () => {
@@ -32,8 +33,8 @@ export const useGinvaProgram = () => {
 
     // Try to load IDL, fallback to mock if not available
     try {
-      const idl = require("../idl/ginva.json");
-      if (!idl || !idl.metadata || !idl.metadata.name) {
+      const idl = ginvaIdl;
+      if (!idl || !(idl as any).metadata || !(idl as any).metadata.name) {
         throw new Error("Invalid IDL format");
       }
       console.log("Using REAL IDL from ../idl/ginva.json");

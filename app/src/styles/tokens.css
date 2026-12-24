@@ -1,0 +1,96 @@
+/* GINVA Design System — single source of truth (03-design-system.md) */
+:root {
+  --color-bg: #0B0E14;
+  --color-surface: #12161F;
+  --color-surface-elevated: #1A1F2B;
+  --color-border: #232834;
+  --color-border-strong: #2E3442;
+  --color-text: #E6E8EC;
+  --color-text-secondary: #9BA3B0;
+  --color-text-muted: #8A93A3;
+  --color-primary: #3B82F6;
+  --color-primary-hover: #2563EB;
+  --color-primary-soft: rgba(59,130,246,0.12);
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+  --color-info: #06B6D4;
+  --radius: 8px;
+}
+.light {
+  --color-bg: #FFFFFF;
+  --color-surface: #F7F8FA;
+  --color-surface-elevated: #FFFFFF;
+  --color-border: #E5E7EB;
+  --color-border-strong: #D1D5DB;
+  --color-text: #0B0E14;
+  --color-text-secondary: #4B5563;
+  --color-text-muted: #6B7280;
+  --color-primary: #1D4ED8;
+  --color-primary-hover: #1E40AF;
+  --color-primary-soft: rgba(29,78,216,0.12);
+  --color-success: #047857;
+  --color-warning: #92400E;
+  --color-danger: #B91C1C;
+  --color-info: #0E7490;
+}
+
+  * { border-color: var(--color-border); }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--color-text);
+    line-height: 1.3;
+  }
+  code, .font-mono, .font-numeric {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  /* skip link */
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    padding: 8px 12px;
+    background: var(--color-primary);
+    color: #fff;
+    border-radius: 6px;
+  }
+  .skip-link:focus { left: 8px; top: 8px; }
+  /* focus ring */
+  *:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus, 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-primary));
+  }
+  button, [role="button"], input[type="button"], input[type="submit"] { min-height: 44px; min-width: 44px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* BUG-009: prevent wallet-adapter dropdown overflow at tablet breakpoint */
+  .wallet-adapter-button { max-width: 100%; }
+  .wallet-adapter-dropdown { position: relative; }
+  .wallet-adapter-dropdown-list {
+    right: 0 !important;
+    left: auto !important;
+    max-width: 100vw;
+  }
+  @media (max-width: 768px) {
+    .wallet-adapter-dropdown-list { right: 0 !important; }
+  }

@@ -1,5 +1,7 @@
-import { useState, useEffect } from 'react';
-import { useWalletContext, Network, NETWORKS } from '../context/WalletProvider';
+import { useState } from 'react';
+import { useWalletContext } from '../context/WalletProvider';
+import type { Network } from '../context/WalletProvider';
+import { NETWORKS } from '../context/WalletProvider';
 
 export function NetworkSwitcher() {
   const { network, setNetwork, connected } = useWalletContext();

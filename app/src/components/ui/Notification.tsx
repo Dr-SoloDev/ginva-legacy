@@ -3,9 +3,10 @@ import {
   useCallback,
   createContext,
   useContext,
-  ReactNode,
 } from "react";
-import { Toast, ToastContainer, ToastContainerProps } from "react-bootstrap";
+import type { ReactNode } from "react";
+import { Toast, ToastContainer } from "react-bootstrap";
+import type { ToastContainerProps } from "react-bootstrap";
 import { FiCheck, FiX, FiAlertTriangle, FiInfo } from "react-icons/fi";
 
 type NotificationType = "success" | "error" | "warning" | "info";

@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { useQuery } from "@tanstack/react-query";
 import { PublicKey } from "@solana/web3.js";
 import { useConnection } from "@solana/wallet-adapter-react";

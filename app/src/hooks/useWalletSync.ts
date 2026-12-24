@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useWallet, useConnection } from "@solana/wallet-adapter-react";
-import { useAppStore, User } from "../store/useAppStore";
+import { useAppStore } from "../stores/useAppStore";
+import type { User } from "../stores/useAppStore";
 
 /**
  * WalletSync Component - Syncs wallet state with Zustand store
@@ -11,8 +12,8 @@ export const WalletSync = () => {
   const { connection } = useConnection();
   const { publicKey, connected } = wallet;
 
-  const setUser = useAppStore((state) => state.setUser);
-  const resetUser = useAppStore((state) => state.resetUser);
+  const setUser = useAppStore((state: any) => state.setUser);
+  const resetUser = useAppStore((state: any) => state.resetUser);
 
   useEffect(() => {
     let isMounted = true;
@@ -55,8 +56,8 @@ export const useWalletSync = () => {
   const { connection } = useConnection();
   const { publicKey, connected } = wallet;
 
-  const setUser = useAppStore((state) => state.setUser);
-  const resetUser = useAppStore((state) => state.resetUser);
+  const setUser = useAppStore((state: any) => state.setUser);
+  const resetUser = useAppStore((state: any) => state.resetUser);
 
   const fetchBalance = async () => {
     if (!publicKey || !connection) return null;
@@ -89,8 +90,8 @@ export const useWalletSync = () => {
 };
 
 export const useSyncedUser = () => {
-  const user = useAppStore((state) => state.user);
-  const setUser = useAppStore((state) => state.setUser);
+  const user = useAppStore((state: any) => state.user);
+  const setUser = useAppStore((state: any) => state.setUser);
 
   return {
     user,

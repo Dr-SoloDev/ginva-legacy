@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useMemo, useState, ReactNode } from "react";
+import { createContext, useContext, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import {
   ConnectionProvider,
   WalletProvider as SolanaWalletProvider,
@@ -8,7 +9,7 @@ import { PhantomWalletAdapter } from "@solana/wallet-adapter-phantom";
 import { SolflareWalletAdapter } from "@solana/wallet-adapter-solflare";
 import { LedgerWalletAdapter } from "@solana/wallet-adapter-ledger";
 import { WalletModalProvider, WalletMultiButton, WalletDisconnectButton } from "@solana/wallet-adapter-react-ui";
-import { PublicKey, Cluster } from "@solana/web3.js";
+import { PublicKey } from "@solana/web3.js";
 
 export type Network = 'devnet' | 'mainnet' | 'testnet';
 
@@ -63,7 +64,7 @@ export const useWalletContext = () => useContext(WalletContext);
 function WalletHooks({ children }: { children: ReactNode }) {
   const { connected, connecting, publicKey, connect, disconnect: walletDisconnect } = useWallet();
   const [network, setNetworkState] = useState<Network>('devnet');
-  const [error, setError] = useState<string | null>(null);
+  const [error] = useState<string | null>(null);
 
   const setNetwork = (newNetwork: Network) => {
     setNetworkState(newNetwork);
@@ -108,7 +109,7 @@ export function GinvaWalletProvider({ children, defaultNetwork = 'devnet' }: Gin
   const wallets = useMemo(
     () => [
       new PhantomWalletAdapter(),
-      new SolflareWalletAdapter({ network }),
+      new SolflareWalletAdapter({ network: network as any }),
       new LedgerWalletAdapter(),
     ],
     [network]

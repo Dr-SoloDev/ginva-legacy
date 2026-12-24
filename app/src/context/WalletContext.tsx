@@ -1,5 +1,7 @@
-import { createContext, useContext, ReactNode } from "react";
-import { useWallet, WalletContextState } from "@solana/wallet-adapter-react";
+import { createContext, useContext } from "react";
+import type { ReactNode } from "react";
+import { useWallet } from "@solana/wallet-adapter-react";
+import type { WalletContextState } from "@solana/wallet-adapter-react";
 
 interface WalletContextType extends WalletContextState {
   isConnected: boolean;

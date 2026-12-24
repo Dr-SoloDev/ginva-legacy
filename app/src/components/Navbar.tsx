@@ -1,10 +1,9 @@
-// Navbar Component - Refactored with Tailwind
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { WalletMultiButton } from "@solana/wallet-adapter-react-ui";
-import { FiHome, FiDollarSign, FiZap, FiUser, FiSettings, FiHelpCircle, FiClock, FiMoreHorizontal, FiChevronDown, FiArrowLeft } from "react-icons/fi";
 import { cn } from "@/lib/utils";
 import NetworkSwitcher from "./NetworkSwitcher";
+import { LayoutGrid, DollarSign, Zap, Briefcase, MoreHorizontal, ChevronDown } from "lucide-react";
 
 interface NavbarProps {
   connected?: boolean;
@@ -13,144 +12,103 @@ interface NavbarProps {
   onConnect?: () => void;
 }
 
-const BACK_PAGES = ["/borrow", "/earn", "/keeper", "/settings", "/support", "/history", "/dashboard", "/home2026", "/ai-intent", "/quantum", "/liquidity", "/borrow-vault", "/withdraw", "/redeem", "/storefront", "/agent", "/admin", "/my-tickets"];
-
-export function Navbar({
-  connected,
-  walletAddress,
-  balance,
-  onConnect,
-}: NavbarProps) {
+export function Navbar({ connected, walletAddress, balance }: NavbarProps) {
+  void walletAddress;
   const [scrolled, setScrolled] = useState(false);
   const [showMore, setShowMore] = useState(false);
+  const moreRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const isActive = (path: string) => {
-    return location.pathname.startsWith(path);
-  };
+  useEffect(() => {
+    if (!showMore) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setShowMore(false); };
+    const onClick = (e: MouseEvent) => {
+      if (moreRef.current && !moreRef.current.contains(e.target as Node)) setShowMore(false);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('mousedown', onClick);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('mousedown', onClick);
+    };
+  }, [showMore]);
 
-  const isBackPage = BACK_PAGES.some(p => location.pathname.startsWith(p));
-  const isLanding = location.pathname === "/" || location.pathname === "/landing";
+  const isActive = (path: string) => location.pathname.startsWith(path);
 
   const navItems = [
-    { label: "Portfolio", icon: <FiHome size={18} />, path: "/dashboard" },
-    { label: "Borrow", icon: <FiDollarSign size={18} />, path: "/borrow" },
-    { label: "Earn", icon: <FiZap size={18} />, path: "/earn" },
-    { label: "Keeper", icon: <FiUser size={18} />, path: "/keeper" },
+    { label: "Markets", icon: LayoutGrid, path: "/markets" },
+    { label: "Borrow", icon: DollarSign, path: "/borrow" },
+    { label: "Earn", icon: Zap, path: "/earn" },
+    { label: "Portfolio", icon: Briefcase, path: "/portfolio" },
   ];
-
   const moreItems = [
-    { label: "History", icon: <FiClock size={16} />, path: "/history" },
-    { label: "Settings", icon: <FiSettings size={16} />, path: "/settings" },
-    { label: "Support", icon: <FiHelpCircle size={16} />, path: "/support" },
+    { label: "Pawn Shop", path: "/pawn-shop" },
+    { label: "Keeper", path: "/keeper" },
+    { label: "AI Agent", path: "/ai-agent" },
+    { label: "History", path: "/history" },
+    { label: "Settings", path: "/settings" },
+    { label: "Risk", path: "/risk" },
   ];
 
   return (
     <nav
       className={cn(
-        "sticky top-0 z-sticky transition-all duration-200",
-        "backdrop-blur-md border-b",
-        scrolled
-          ? "bg-ginva-bg/95 h-14"
-          : "bg-ginva-bg/85 h-16",
-        "border-ginva-green/20"
+        "sticky top-0 z-20 transition-all duration-200 border-b border-border",
+        scrolled ? "bg-bg/90 backdrop-blur-md h-14" : "bg-bg/80 backdrop-blur-md h-16"
       )}
     >
-      {/* Max-width container */}
-      <div className="max-w-[1400px] mx-auto w-full h-full px-6 flex items-center justify-between">
-
-        {/* Left side - Back button or Logo */}
-        <div className="flex items-center gap-3">
-          {isBackPage && !isLanding && (
-            <button
-              onClick={() => navigate(-1)}
-              className="flex items-center justify-center w-10 h-10 rounded-lg
-                         bg-white/10 text-ginva-text hover:bg-white/20
-                         transition-colors touch-target"
-              title="Go back"
-            >
-              <FiArrowLeft size={20} />
-            </button>
-          )}
-
-          <div
-            className="flex items-center gap-2 cursor-pointer"
-            onClick={() => navigate("/")}
-          >
-            {/* Logo dot with glow */}
-            <div
-              className="w-2 h-2 rounded-full bg-ginva-green"
-              style={{ boxShadow: "0 0 10px #00e676" }}
-            />
-            <span className="text-ginva-text font-semibold text-lg font-body">
-              GINVA
-            </span>
-          </div>
+      <div className="max-w-[1280px] mx-auto w-full h-full px-4 md:px-6 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate("/")}>
+          <span className="w-2 h-2 rounded-full bg-primary" />
+          <span className="text-text font-semibold text-lg">GINVA</span>
+          <span className="hidden sm:inline text-xs px-2 py-0.5 rounded-full bg-primary-soft text-primary border border-primary/30">Devnet</span>
         </div>
 
-        {/* Center - Nav Links (Desktop) */}
-        <div className="flex gap-1">
-          {navItems.map((item) => (
-            <button
-              key={item.path}
-              onClick={() => navigate(item.path)}
-              className={cn(
-                "flex items-center gap-1.5 px-4 py-2.5 rounded-lg",
-                "text-sm font-medium transition-all duration-200",
-                "touch-target",
-                isActive(item.path)
-                  ? "bg-ginva-green/15 text-ginva-green"
-                  : "text-ginva-text-secondary/70 hover:text-ginva-text-secondary hover:bg-ginva-bg-tertiary/50"
-              )}
-            >
-              {item.icon}
-              {item.label}
-            </button>
-          ))}
-
-          {/* More Menu */}
-          <div className="relative">
+        <div className="hidden md:flex items-center gap-1">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.path}
+                onClick={() => navigate(item.path)}
+                className={cn(
+                  "flex items-center gap-1.5 px-3 py-2 rounded-md text-sm font-medium transition-colors",
+                  isActive(item.path)
+                    ? "text-primary bg-primary-soft"
+                    : "text-text-secondary hover:text-text hover:bg-surface"
+                )}
+              >
+                <Icon size={16} />
+                {item.label}
+              </button>
+            );
+          })}
+          <div className="relative" ref={moreRef}>
             <button
               onClick={() => setShowMore(!showMore)}
-              className={cn(
-                "flex items-center gap-1.5 px-4 py-2.5 rounded-lg",
-                "text-sm font-medium transition-all duration-200",
-                "text-ginva-text-secondary/70 hover:text-ginva-text-secondary",
-                "touch-target"
-              )}
+              aria-expanded={showMore}
+              aria-haspopup="menu"
+              aria-label="More navigation"
+              className="flex items-center gap-1 px-3 py-2 rounded-md text-sm font-medium text-text-secondary hover:text-text hover:bg-surface transition-colors"
             >
-              <FiMoreHorizontal size={18} />
-              More
-              <FiChevronDown size={14} className="ml-0.5" />
+              <MoreHorizontal size={16} /> More <ChevronDown size={14} />
             </button>
-
             {showMore && (
-              <div
-                className="absolute top-full right-0 mt-2 py-2 min-w-[160px] rounded-xl
-                           bg-ginva-bg border border-ginva-green/20
-                           shadow-xl"
-              >
+              <div role="menu" className="absolute top-full right-0 mt-2 py-2 min-w-[180px] rounded-lg bg-surface-elevated border border-border shadow-lg z-50">
                 {moreItems.map((item) => (
                   <button
                     key={item.path}
-                    onClick={() => {
-                      navigate(item.path);
-                      setShowMore(false);
-                    }}
-                    className="flex items-center gap-2.5 w-full px-3.5 py-2.5
-                               text-sm text-ginva-text
-                               hover:bg-ginva-green/10 transition-colors"
+                    onClick={() => { navigate(item.path); setShowMore(false); }}
+                    role="menuitem"
+                    className="flex items-center gap-2.5 w-full px-3.5 py-2 text-sm text-text hover:bg-surface transition-colors"
                   >
-                    {item.icon}
                     {item.label}
                   </button>
                 ))}
@@ -159,20 +117,14 @@ export function Navbar({
           </div>
         </div>
 
-        {/* Right side - Network & Wallet */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 min-w-0 max-w-full overflow-hidden">
           <NetworkSwitcher />
           {connected && balance && (
-            <div className="text-sm text-ginva-text-secondary/60">
-              <span className="text-ginva-green">{balance.sol}</span> SOL · ${balance.usd}
+            <div className="hidden lg:block text-sm text-text-secondary">
+              <span className="text-text font-mono">{balance.sol}</span> SOL
             </div>
           )}
-          <WalletMultiButton
-            className="!bg-gradient-to-r !from-ginva-green !to-ginva-green-dim
-                       !text-ginva-bg !border-none !rounded-lg !font-semibold
-                       !text-sm !px-4 !py-2 !h-auto !cursor-pointer
-                       !transition-all hover:!brightness-110"
-          />
+          <WalletMultiButton className="!bg-primary !text-white !border-none !rounded-md !font-medium !text-sm !px-4 !py-2 !h-auto" />
         </div>
       </div>
     </nav>

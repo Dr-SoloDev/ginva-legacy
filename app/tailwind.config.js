@@ -5,111 +5,79 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
+        // shadcn-compatible (mapped to new tokens)
+        border: "var(--color-border)",
+        input: "var(--color-border)",
+        ring: "var(--color-primary)",
+        background: "var(--color-bg)",
+        foreground: "var(--color-text)",
         primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
+          DEFAULT: "var(--color-primary)",
+          foreground: "#FFFFFF",
         },
         secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
+          DEFAULT: "var(--color-surface-elevated)",
+          foreground: "var(--color-text)",
         },
         destructive: {
-          DEFAULT: "hsl(var(--destructive) / <alpha-value>)",
-          foreground: "hsl(var(--destructive-foreground) / <alpha-value>)",
+          DEFAULT: "var(--color-danger)",
+          foreground: "#FFFFFF",
         },
         muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
+          DEFAULT: "var(--color-surface)",
+          foreground: "var(--color-text-muted)",
         },
         accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
+          DEFAULT: "var(--color-primary-soft)",
+          foreground: "var(--color-primary)",
         },
         popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
+          DEFAULT: "var(--color-surface-elevated)",
+          foreground: "var(--color-text)",
         },
         card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
+          DEFAULT: "var(--color-surface)",
+          foreground: "var(--color-text)",
         },
-
-        // 60-30-10 Color System - Synced with design-tokens.json
-        ginva: {
-          // 60% PEACE - Backgrounds
-          bg: '#050c06',
-          'bg-secondary': '#070d07',
-          'bg-tertiary': '#0d1c0e',
-          'bg-card': '#09160a',
-
-          // 30% LOGIC - Border
-          border: '#1a3a1c',
-
-          // 10% ACTION - Primary Accent (Ginva Green)
-          green: '#00e676',
-          'green-hover': '#00ff85',
-          'green-dim': '#00b359',
-
-          // Legacy/secondary accents (kept for backward compatibility)
-          orange: '#fa6849',
-          red: '#ef4444',
-          blue: '#3b82f6',
-          yellow: '#eab308',
-
-          // Text colors
-          text: '#e8f5e9',
-          'text-secondary': '#81c784',
-          'text-muted': '#4a6b4c',
-        },
+        // new design tokens
+        bg: "var(--color-bg)",
+        surface: "var(--color-surface)",
+        "surface-elevated": "var(--color-surface-elevated)",
+        "border-strong": "var(--color-border-strong)",
+        "text-secondary": "var(--color-text-secondary)",
+        "text-muted": "var(--color-text-muted)",
+        success: "var(--color-success)",
+        warning: "var(--color-warning)",
+        danger: "var(--color-danger)",
+        info: "var(--color-info)",
       },
-
-      // Typography - Synced with design-tokens.json
       fontFamily: {
-        heading: ['"DM Sans"', 'sans-serif'],
-        body: ['"DM Sans"', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
-        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        sans: ["Inter", "system-ui", "sans-serif"],
+        mono: ["JetBrains Mono", "ui-monospace", "monospace"],
       },
-
       borderRadius: {
-        xl: "calc(var(--radius) + 4px)",
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
-        xs: "calc(var(--radius) - 6px)",
+        sm: "6px",
+        md: "8px",
+        lg: "12px",
+        xl: "16px",
       },
-
-      // Z-Index Scale (for better management)
-      zIndex: {
-        'base': '0',
-        'dropdown': '10',
-        'sticky': '20',
-        'modal': '30',
-        'popover': '25',
-        'tooltip': '50',
-        'toast': '60',
+      boxShadow: {
+        sm: "0 1px 2px rgba(0,0,0,0.3)",
+        md: "0 4px 12px rgba(0,0,0,0.4)",
+        lg: "0 8px 24px rgba(0,0,0,0.5)",
+        focus: "0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-primary)",
       },
-
       keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
-        },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
-        },
+        "accordion-down": { from: { height: "0" }, to: { height: "var(--radix-accordion-content-height)" } },
+        "accordion-up": { from: { height: "var(--radix-accordion-content-height)" }, to: { height: "0" } },
+        shimmer: { "0%": { backgroundPosition: "-200% 0" }, "100%": { backgroundPosition: "200% 0" } },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        shimmer: "shimmer 1.5s linear infinite",
       },
     },
   },
   plugins: [require("tailwindcss-animate")],
-}
+};

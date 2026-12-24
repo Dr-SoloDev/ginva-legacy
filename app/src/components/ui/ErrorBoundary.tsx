@@ -1,4 +1,5 @@
-import React, { Component, ReactNode } from "react";
+import React, { Component } from "react";
+import type { ReactNode } from "react";
 import { Alert, Button, Card } from "react-bootstrap";
 import { FiAlertTriangle } from "react-icons/fi";
 

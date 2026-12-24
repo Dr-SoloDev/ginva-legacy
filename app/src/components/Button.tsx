@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 import { FiLoader } from "react-icons/fi";
 
 export type ButtonVariant = "primary" | "secondary" | "accent" | "success" | "danger" | "ghost";

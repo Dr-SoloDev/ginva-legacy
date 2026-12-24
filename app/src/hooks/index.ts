@@ -1,7 +1,5 @@
 // Custom Hooks
-export { useDemoMode } from './useDemoMode';
-export { useScrollAnimation } from './useScrollAnimation';
-export { useWalletSync } from './useWalletSync';
+export { useScrollReveal } from './useScrollAnimation';
 export { usePythPrice } from './usePythPrice';
 export { useGinvaProgram } from './useGinvaProgram';
 export { useNotification } from './useNotification';

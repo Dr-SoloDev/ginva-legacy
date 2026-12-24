@@ -45,12 +45,12 @@ export default function FeatureCards() {
     <section className="relative px-[5vw] py-20 z-10">
       <div className="max-w-[1200px] mx-auto">
         <h2
-          className="font-heading font-bold text-ginva-text text-center"
+          className="font-sans font-bold text-text text-center"
           style={{ fontSize: 'clamp(28px, 3vw, 36px)', letterSpacing: '-1px' }}
         >
           Protocol Features
         </h2>
-        <p className="text-center text-ginva-text-secondary text-base mt-3 max-w-[560px] mx-auto">
+        <p className="text-center text-text-secondary text-base mt-3 max-w-[560px] mx-auto">
           A complete decentralized lending ecosystem powered by AI agents and
           secured by immutable smart contracts.
         </p>
@@ -59,17 +59,17 @@ export default function FeatureCards() {
             <Link
               key={f.title}
               to={f.to}
-              className="bg-ginva-bg-card border border-white/[0.08] p-6 rounded-xl hover:border-ginva-green/30 hover:-translate-y-1 hover:shadow-lg transition-all duration-200 group"
+              className="bg-bg-card border border-white/[0.08] p-6 rounded-xl hover:border-success/30 hover:-translate-y-1 hover:shadow-lg transition-all duration-200 group"
             >
               <f.icon
                 size={28}
-                className="text-ginva-text-secondary group-hover:text-ginva-green transition-colors"
+                className="text-text-secondary group-hover:text-success transition-colors"
                 style={{ filter: 'drop-shadow(0 0 5px rgba(250,104,73,0.3))' }}
               />
-              <h3 className="font-heading font-medium text-lg text-ginva-text mt-4">
+              <h3 className="font-sans font-medium text-lg text-text mt-4">
                 {f.title}
               </h3>
-              <p className="text-sm text-ginva-text-secondary mt-2 leading-relaxed">
+              <p className="text-sm text-text-secondary mt-2 leading-relaxed">
                 {f.desc}
               </p>
             </Link>

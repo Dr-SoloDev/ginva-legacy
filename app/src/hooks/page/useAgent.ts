@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { useMemo } from "react";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { PublicKey } from "@solana/web3.js";
