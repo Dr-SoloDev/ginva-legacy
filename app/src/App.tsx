@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { lazy, Suspense } from 'react';
 import { useWallet } from '@solana/wallet-adapter-react';
 import { useState, useEffect } from 'react';
@@ -74,6 +74,7 @@ function AppContent() {
             <Route path="/history" element={<History />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="/risk" element={<Risk />} />
+            <Route path="/pawn" element={<Navigate to="/pawn-shop" replace />} />
             <Route path="/pawn-shop" element={<PawnShopPage />} />
             <Route path="/keeper" element={<KeeperPage />} />
             <Route path="/ai-agent" element={<AIAgentPage />} />
